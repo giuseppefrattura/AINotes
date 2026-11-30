@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>AINotes</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='9' fill='url(%23g)'/%3E%3Ctext x='18' y='22.5' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='13' font-weight='800' letter-spacing='-0.4' fill='%23ffffff'%3EAIN%3C/text%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'media',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/styles/github.min.css" media="(prefers-color-scheme: light)" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/styles/github-dark.min.css" media="(prefers-color-scheme: dark)" />
+  <script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/highlight.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light dark;
+      --scrollbar-thumb: light-dark(#cbd5e1, #334155);
+      --scrollbar-track: light-dark(transparent, transparent);
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    @supports not (scrollbar-color: auto) {
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #94a3b8;
+        border-radius: 9999px;
+      }
+    }
+
+    .prose pre {
+      position: relative;
+      padding-top: 2.25rem;
+    }
+
+    .code-copy-btn {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body class="h-screen overflow-hidden bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
+  <div class="flex h-full w-full">
+    <!-- Sidebar -->
+    <aside
+      id="sidebar"
+      class="flex h-full w-72 shrink-0 flex-col border-r border-slate-200 bg-slate-50/80 transition-all duration-200 dark:border-slate-800 dark:bg-slate-900/70"
+    >
+      <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <svg class="h-7 w-7 shrink-0 shadow-sm" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="ain-logo-grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4f46e5" />
+                <stop offset="100%" stop-color="#0f172a" />
+              </linearGradient>
+            </defs>
+            <rect width="36" height="36" rx="9" fill="url(#ain-logo-grad)" />
+            <text x="18" y="22.5" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="-0.4" fill="#ffffff">AIN</text>
+          </svg>
+          <span class="text-sm font-semibold tracking-tight">AINotes</span>
+        </div>
+        <button
+          id="btn-new-note"
+          type="button"
+          class="inline-flex items-center gap-1 rounded-md bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
+        >
+          <span>+ Nuova</span>
+        </button>
+      </div>
+
+      <div class="p-3">
+        <label for="search-input" class="sr-only">Cerca note</label>
+        <div class="relative">
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Cerca note e snippet…"
+            class="w-full rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:placeholder-slate-500"
+          />
+        </div>
+      </div>
+
+      <nav id="notes-list" aria-label="Elenco note" class="flex-1 space-y-1 overflow-y-auto px-2 pb-4"></nav>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex min-w-0 flex-1 flex-col">
+      <!-- Top Toolbar -->
+      <header class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-2.5 dark:border-slate-800 dark:bg-slate-950">
+        <div class="flex min-w-0 flex-1 items-center gap-2">
+          <button
+            id="btn-toggle-sidebar"
+            type="button"
+            title="Mostra/nascondi sidebar"
+            aria-label="Mostra o nascondi sidebar"
+            class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <input
+            id="note-title"
+            type="text"
+            placeholder="Titolo nota…"
+            disabled
+            class="min-w-0 flex-1 truncate rounded-md border border-transparent bg-transparent px-2 py-1 text-base font-semibold text-slate-900 placeholder-slate-400 focus:border-slate-300 focus:bg-slate-50 focus:outline-none disabled:opacity-50 dark:text-slate-100 dark:focus:border-slate-700 dark:focus:bg-slate-900"
+          />
+
+          <span id="save-status" class="hidden shrink-0 text-xs text-slate-400 sm:inline"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <!-- View Mode Switcher -->
+          <div class="inline-flex rounded-md border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-800 dark:bg-slate-900" role="group" aria-label="Modalità vista">
+            <button type="button" data-view="split" class="view-btn rounded px-2.5 py-1 text-xs font-medium">Split</button>
+            <button type="button" data-view="write" class="view-btn rounded px-2.5 py-1 text-xs font-medium">Scrivi</button>
+            <button type="button" data-view="preview" class="view-btn rounded px-2.5 py-1 text-xs font-medium">Anteprima</button>
+          </div>
+
+          <button
+            id="btn-toggle-ai"
+            type="button"
+            disabled
+            class="inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100 disabled:opacity-40 dark:border-indigo-800/70 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60"
+          >
+            <span>✦ Chiedi all'AI</span>
+          </button>
+
+          <button
+            id="btn-copy-all"
+            type="button"
+            disabled
+            class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
+            Copia tutto
+          </button>
+
+          <button
+            id="btn-delete-note"
+            type="button"
+            disabled
+            title="Elimina nota"
+            aria-label="Elimina nota"
+            class="inline-flex items-center justify-center rounded-md border border-slate-200 px-2 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 disabled:opacity-40 dark:border-slate-700 dark:text-rose-400 dark:hover:bg-rose-950/50"
+          >
+            Elimina
+          </button>
+        </div>
+      </header>
+
+      <!-- Contextual AI Command Bar -->
+      <section
+        id="ai-bar"
+        class="hidden border-b border-indigo-200/80 bg-indigo-50/50 px-4 py-3 dark:border-indigo-900/60 dark:bg-slate-900/90"
+      >
+        <div class="mx-auto max-w-5xl space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span
+                id="ai-context-badge"
+                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
+              >
+                Contesto: Intera nota
+              </span>
+              <span id="ai-model-error" class="hidden text-xs text-amber-600 dark:text-amber-400"></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="ai-model-select" class="text-xs text-slate-500 dark:text-slate-400">Modello:</label>
+              <select
+                id="ai-model-select"
+                class="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-800 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+              >
+                <option value="auto">auto</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <input
+              id="ai-prompt-input"
+              type="text"
+              placeholder="Chiedi all'AI cosa fare con il contesto selezionato… (Invio per inviare)"
+              class="min-w-0 flex-1 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:placeholder-slate-500"
+            />
+            <button
+              id="btn-ai-send"
+              type="button"
+              class="rounded-md bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            >
+              Invia
+            </button>
+            <button
+              id="btn-ai-stop"
+              type="button"
+              class="hidden rounded-md bg-rose-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-rose-500"
+            >
+              Stop
+            </button>
+          </div>
+
+          <!-- Quick Prompts -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs text-slate-500 dark:text-slate-400">Rapidi:</span>
+            <button type="button" data-quick="Riassumi in punti chiave concisi" class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Riassumi</button>
+            <button type="button" data-quick="Migliora chiarezza, grammatica e stile mantenendo il significato" class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Migliora testo</button>
+            <button type="button" data-quick="Formatta e struttura il contenuto in Markdown pulito con titoli e blocchi di codice" class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Formatta Markdown</button>
+            <button type="button" data-quick="Spiega cosa fa questo codice passo per passo e segnala eventuali bug" class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Spiega codice</button>
+            <button type="button" data-quick="Traduci in inglese se è in italiano, oppure in italiano se è in inglese" class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Traduci EN/IT</button>
+          </div>
+
+          <!-- Streaming Output Box -->
+          <div id="ai-output-box" class="hidden rounded-lg border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-950">
+            <div class="mb-2 flex items-center justify-between">
+              <span id="ai-stream-status" class="text-xs font-medium text-indigo-600 dark:text-indigo-400">Risposta AI</span>
+              <button id="btn-ai-close-output" type="button" class="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">Chiudi</button>
+            </div>
+            <pre id="ai-output-text" class="max-h-64 overflow-y-auto whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-slate-800 dark:text-slate-200"></pre>
+            <div id="ai-output-actions" class="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-2.5 dark:border-slate-800">
+              <button
+                id="btn-ai-replace"
+                type="button"
+                class="rounded-md bg-slate-900 px-2.5 py-1 text-xs font-medium text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
+              >
+                Sostituisci selezione/nota
+              </button>
+              <button
+                id="btn-ai-append"
+                type="button"
+                class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                Inserisci in fondo
+              </button>
+              <button
+                id="btn-ai-copy"
+                type="button"
+                class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                Copia risultato
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="flex flex-1 flex-col items-center justify-center p-8 text-center">
+        <div class="max-w-sm space-y-3">
+          <svg class="mx-auto h-12 w-12 shadow-sm" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="url(#ain-logo-grad)" />
+            <text x="18" y="22.5" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="-0.4" fill="#ffffff">AIN</text>
+          </svg>
+          <h1 class="text-lg font-semibold">Nessuna nota selezionata</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400">
+            Seleziona una nota dalla barra laterale oppure creane una nuova per iniziare a scrivere Markdown e snippet di codice.
+          </p>
+          <button
+            id="btn-empty-new"
+            type="button"
+            class="inline-flex items-center rounded-md bg-slate-900 px-3.5 py-2 text-sm font-medium text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
+          >
+            + Crea prima nota
+          </button>
+        </div>
+      </div>
+
+      <!-- Editor & Preview Area -->
+      <div id="workspace" class="hidden min-h-0 flex-1 grid-cols-1 md:grid-cols-2">
+        <div id="editor-pane" class="flex min-h-0 flex-col border-b border-slate-200 md:border-b-0 md:border-r dark:border-slate-800">
+          <label for="note-editor" class="sr-only">Contenuto Markdown</label>
+          <textarea
+            id="note-editor"
+            placeholder="Scrivi qui in Markdown… (usa ```linguaggio per i blocchi di codice)"
+            class="h-full w-full flex-1 resize-none bg-white p-5 font-mono text-sm leading-relaxed text-slate-800 placeholder-slate-400 focus:outline-none dark:bg-slate-950 dark:text-slate-200 dark:placeholder-slate-600"
+          ></textarea>
+        </div>
+
+        <div id="preview-pane" class="min-h-0 overflow-y-auto bg-white p-6 dark:bg-slate-950">
+          <article id="note-preview" class="prose prose-slate max-w-none dark:prose-invert prose-pre:bg-slate-100 prose-pre:text-slate-900 dark:prose-pre:bg-slate-900 dark:prose-pre:text-slate-100"></article>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    const state = {
+      notes: [],
+      activeId: null,
+      viewMode: 'split', // 'split' | 'write' | 'preview'
+      sidebarOpen: true,
+      saveTimer: null,
+      searchTimer: null,
+      selection: { start: 0, end: 0, text: '' },
+      aiOpen: false,
+      aiStreaming: false,
+      aiAbortController: null,
+      aiOutput: '',
+    };
+
+    const els = {
+      sidebar: document.getElementById('sidebar'),
+      notesList: document.getElementById('notes-list'),
+      searchInput: document.getElementById('search-input'),
+      btnNewNote: document.getElementById('btn-new-note'),
+      btnEmptyNew: document.getElementById('btn-empty-new'),
+      btnToggleSidebar: document.getElementById('btn-toggle-sidebar'),
+      noteTitle: document.getElementById('note-title'),
+      saveStatus: document.getElementById('save-status'),
+      viewButtons: document.querySelectorAll('.view-btn'),
+      btnToggleAi: document.getElementById('btn-toggle-ai'),
+      btnCopyAll: document.getElementById('btn-copy-all'),
+      btnDeleteNote: document.getElementById('btn-delete-note'),
+      emptyState: document.getElementById('empty-state'),
+      workspace: document.getElementById('workspace'),
+      editorPane: document.getElementById('editor-pane'),
+      previewPane: document.getElementById('preview-pane'),
+      noteEditor: document.getElementById('note-editor'),
+      notePreview: document.getElementById('note-preview'),
+      aiBar: document.getElementById('ai-bar'),
+      aiContextBadge: document.getElementById('ai-context-badge'),
+      aiModelError: document.getElementById('ai-model-error'),
+      aiModelSelect: document.getElementById('ai-model-select'),
+      aiPromptInput: document.getElementById('ai-prompt-input'),
+      btnAiSend: document.getElementById('btn-ai-send'),
+      btnAiStop: document.getElementById('btn-ai-stop'),
+      aiQuickButtons: document.querySelectorAll('.ai-quick-btn'),
+      aiOutputBox: document.getElementById('ai-output-box'),
+      aiStreamStatus: document.getElementById('ai-stream-status'),
+      aiOutputText: document.getElementById('ai-output-text'),
+      btnAiCloseOutput: document.getElementById('btn-ai-close-output'),
+      btnAiReplace: document.getElementById('btn-ai-replace'),
+      btnAiAppend: document.getElementById('btn-ai-append'),
+      btnAiCopy: document.getElementById('btn-ai-copy'),
+    };
+
+    // -------------------------------------------------------------------------
+    // Safe HTML Sanitization (Native Sanitizer API + DOMPurify fallback)
+    // -------------------------------------------------------------------------
+    let domPurifyPromise;
+    async function loadDOMPurify() {
+      domPurifyPromise ??= import('https://cdn.jsdelivr.net/npm/dompurify@3/+esm').then(
+        (mod) => mod.default ?? mod
+      );
+      return domPurifyPromise;
+    }
+
+    async function safeSetHTML(el, html) {
+      if ('setHTML' in Element.prototype) {
+        el.setHTML(html);
+      } else {
+        const DOMPurify = await loadDOMPurify();
+        el.innerHTML = DOMPurify.sanitize(html);
+      }
+    }
+
+    marked.setOptions({
+      gfm: true,
+      breaks: true,
+    });
+
+    // -------------------------------------------------------------------------
+    // Utilities
+    // -------------------------------------------------------------------------
+    function formatTimestamp(iso) {
+      if (!iso) return '';
+      const date = new Date(iso);
+      if (Number.isNaN(date.getTime())) return '';
+      return date.toLocaleString('it-IT', {
+        day: '2-digit',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    }
+
+    async function copyText(text, buttonEl, defaultLabel) {
+      try {
+        await navigator.clipboard.writeText(text);
+        if (buttonEl) {
+          buttonEl.textContent = 'Copiato!';
+          setTimeout(() => {
+            buttonEl.textContent = defaultLabel;
+          }, 1500);
+        }
+      } catch {
+        // Fallback if clipboard API fails
+      }
+    }
+
+    function setSaveStatus(text, tone = 'muted') {
+      els.saveStatus.textContent = text;
+      els.saveStatus.className = 'hidden shrink-0 text-xs sm:inline ';
+      if (tone === 'error') {
+        els.saveStatus.className += 'text-rose-500';
+      } else if (tone === 'saving') {
+        els.saveStatus.className += 'text-amber-500';
+      } else {
+        els.saveStatus.className += 'text-slate-400';
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // Markdown Rendering + Code Block Copy Buttons
+    // -------------------------------------------------------------------------
+    async function renderPreview() {
+      const md = els.noteEditor.value || '';
+      const rawHtml = marked.parse(md);
+      await safeSetHTML(els.notePreview, rawHtml);
+
+      els.notePreview.querySelectorAll('pre').forEach((pre) => {
+        const code = pre.querySelector('code');
+        if (code) {
+          hljs.highlightElement(code);
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'Copia';
+        btn.className =
+          'code-copy-btn rounded border border-slate-300 bg-white/90 px-2 py-0.5 text-[11px] font-medium text-slate-700 shadow-sm hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-200 dark:hover:bg-slate-700';
+        btn.addEventListener('click', () => {
+          copyText(code ? code.textContent : pre.textContent, btn, 'Copia');
+        });
+        pre.appendChild(btn);
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // Layout & View Mode
+    // -------------------------------------------------------------------------
+    function applyViewMode(mode) {
+      state.viewMode = mode;
+      els.viewButtons.forEach((btn) => {
+        const active = btn.dataset.view === mode;
+        btn.className = active
+          ? 'view-btn rounded px-2.5 py-1 text-xs font-medium bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-slate-100'
+          : 'view-btn rounded px-2.5 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100';
+      });
+
+      if (!state.activeId) return;
+
+      els.workspace.classList.remove('md:grid-cols-2');
+      if (mode === 'split') {
+        els.workspace.classList.add('md:grid-cols-2');
+        els.editorPane.classList.remove('hidden');
+        els.previewPane.classList.remove('hidden');
+      } else if (mode === 'write') {
+        els.editorPane.classList.remove('hidden');
+        els.previewPane.classList.add('hidden');
+      } else {
+        els.editorPane.classList.add('hidden');
+        els.previewPane.classList.remove('hidden');
+      }
+    }
+
+    function toggleSidebar(force) {
+      state.sidebarOpen = typeof force === 'boolean' ? force : !state.sidebarOpen;
+      els.sidebar.classList.toggle('hidden', !state.sidebarOpen);
+    }
+
+    // -------------------------------------------------------------------------
+    // Notes CRUD & List
+    // -------------------------------------------------------------------------
+    function renderNotesList() {
+      els.notesList.innerHTML = '';
+      if (state.notes.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'px-3 py-6 text-center text-xs text-slate-400';
+        empty.textContent = els.searchInput.value.trim()
+          ? 'Nessuna nota trovata.'
+          : 'Nessuna nota presente.';
+        els.notesList.appendChild(empty);
+        return;
+      }
+
+      for (const note of state.notes) {
+        const isActive = note.id === state.activeId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full rounded-md px-3 py-2 text-left transition ${
+          isActive
+            ? 'bg-slate-200/80 text-slate-900 dark:bg-slate-800 dark:text-slate-100'
+            : 'text-slate-700 hover:bg-slate-200/50 dark:text-slate-300 dark:hover:bg-slate-800/50'
+        }`;
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'truncate text-sm font-medium';
+        titleEl.textContent = note.title || 'Senza titolo';
+
+        const metaEl = document.createElement('div');
+        metaEl.className = 'mt-0.5 flex items-center justify-between gap-2 text-[11px] text-slate-400';
+        metaEl.textContent = formatTimestamp(note.updated_at);
+
+        const previewEl = document.createElement('div');
+        previewEl.className = 'mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400';
+        previewEl.textContent = note.preview || 'Nota vuota';
+
+        btn.append(titleEl, previewEl, metaEl);
+        btn.addEventListener('click', () => openNote(note.id));
+        els.notesList.appendChild(btn);
+      }
+    }
+
+    async function fetchNotes(query = '') {
+      const url = query
+        ? `/api/notes?q=${encodeURIComponent(query)}`
+        : '/api/notes';
+      const resp = await fetch(url);
+      if (!resp.ok) return;
+      state.notes = await resp.json();
+      renderNotesList();
+    }
+
+    function setEditorEnabled(enabled) {
+      els.noteTitle.disabled = !enabled;
+      els.btnToggleAi.disabled = !enabled;
+      els.btnCopyAll.disabled = !enabled;
+      els.btnDeleteNote.disabled = !enabled;
+      els.emptyState.classList.toggle('hidden', enabled);
+      els.workspace.classList.toggle('hidden', !enabled);
+      els.workspace.classList.toggle('grid', enabled);
+      if (enabled) applyViewMode(state.viewMode);
+    }
+
+    async function openNote(noteId) {
+      if (state.saveTimer) {
+        clearTimeout(state.saveTimer);
+        await saveActiveNote();
+      }
+
+      const resp = await fetch(`/api/notes/${encodeURIComponent(noteId)}`);
+      if (!resp.ok) return;
+      const note = await resp.json();
+
+      state.activeId = note.id;
+      els.noteTitle.value = note.title;
+      els.noteEditor.value = note.content;
+      state.selection = { start: 0, end: 0, text: '' };
+      updateAiContextBadge();
+      setEditorEnabled(true);
+      setSaveStatus('Salvato');
+      renderNotesList();
+      await renderPreview();
+    }
+
+    async function createNewNote() {
+      const resp = await fetch('/api/notes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: 'Nuova nota', content: '' }),
+      });
+      if (!resp.ok) return;
+      const note = await resp.json();
+      await fetchNotes(els.searchInput.value.trim());
+      await openNote(note.id);
+      els.noteTitle.focus();
+      els.noteTitle.select();
+    }
+
+    async function saveActiveNote() {
+      if (!state.activeId) return;
+      setSaveStatus('Salvataggio…', 'saving');
+      try {
+        const resp = await fetch(`/api/notes/${encodeURIComponent(state.activeId)}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: els.noteTitle.value || 'Senza titolo',
+            content: els.noteEditor.value,
+          }),
+        });
+        if (!resp.ok) throw new Error('Save failed');
+        setSaveStatus('Salvato');
+        await fetchNotes(els.searchInput.value.trim());
+      } catch {
+        setSaveStatus('Errore salvataggio', 'error');
+      }
+    }
+
+    function scheduleSave() {
+      setSaveStatus('Modificato…');
+      if (state.saveTimer) clearTimeout(state.saveTimer);
+      state.saveTimer = setTimeout(() => {
+        state.saveTimer = null;
+        saveActiveNote();
+      }, 500);
+    }
+
+    async function deleteActiveNote() {
+      if (!state.activeId) return;
+      const title = els.noteTitle.value || 'questa nota';
+      if (!window.confirm(`Eliminare "${title}"? L'azione è irreversibile.`)) return;
+
+      const resp = await fetch(`/api/notes/${encodeURIComponent(state.activeId)}`, {
+        method: 'DELETE',
+      });
+      if (!resp.ok) return;
+
+      state.activeId = null;
+      els.noteTitle.value = '';
+      els.noteEditor.value = '';
+      setSaveStatus('');
+      setEditorEnabled(false);
+      await fetchNotes(els.searchInput.value.trim());
+      if (state.notes.length > 0) {
+        await openNote(state.notes[0].id);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // Selection Tracking & Contextual AI Bar
+    // -------------------------------------------------------------------------
+    function captureSelection() {
+      const start = els.noteEditor.selectionStart ?? 0;
+      const end = els.noteEditor.selectionEnd ?? 0;
+      const text = end > start ? els.noteEditor.value.slice(start, end) : '';
+      state.selection = { start, end, text };
+      updateAiContextBadge();
+    }
+
+    function updateAiContextBadge() {
+      const hasSel = state.selection.text.trim().length > 0;
+      if (hasSel) {
+        els.aiContextBadge.textContent = 'Contesto: Testo selezionato';
+        els.aiContextBadge.className =
+          'inline-flex items-center rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-medium text-indigo-800 dark:bg-indigo-900/70 dark:text-indigo-200';
+      } else {
+        els.aiContextBadge.textContent = 'Contesto: Intera nota';
+        els.aiContextBadge.className =
+          'inline-flex items-center rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300';
+      }
+    }
+
+    async function loadAiModels() {
+      try {
+        const resp = await fetch('/api/ai/models');
+        if (!resp.ok) return;
+        const data = await resp.json();
+        const models = Array.isArray(data.models) ? data.models : [];
+        els.aiModelSelect.innerHTML = '';
+        for (const m of models) {
+          const opt = document.createElement('option');
+          opt.value = m;
+          opt.textContent = m;
+          if (m === data.default_model) opt.selected = true;
+          els.aiModelSelect.appendChild(opt);
+        }
+        if (data.error) {
+          els.aiModelError.textContent = '9router non raggiungibile (uso fallback)';
+          els.aiModelError.classList.remove('hidden');
+        } else {
+          els.aiModelError.classList.add('hidden');
+        }
+      } catch {
+        els.aiModelError.textContent = 'Errore caricamento modelli AI';
+        els.aiModelError.classList.remove('hidden');
+      }
+    }
+
+    function toggleAiBar() {
+      state.aiOpen = !state.aiOpen;
+      els.aiBar.classList.toggle('hidden', !state.aiOpen);
+      if (state.aiOpen) {
+        updateAiContextBadge();
+        els.aiPromptInput.focus();
+      }
+    }
+
+    function setAiStreamingState(streaming) {
+      state.aiStreaming = streaming;
+      els.btnAiSend.classList.toggle('hidden', streaming);
+      els.btnAiStop.classList.toggle('hidden', !streaming);
+      els.aiStreamStatus.textContent = streaming ? 'Generazione in corso…' : 'Risposta AI';
+    }
+
+    async function runAiPrompt(promptText) {
+      const prompt = promptText.trim();
+      if (!prompt || state.aiStreaming) return;
+
+      const hasSel = state.selection.text.trim().length > 0;
+      const context = hasSel ? state.selection.text : els.noteEditor.value;
+
+      state.aiOutput = '';
+      els.aiOutputText.textContent = '';
+      els.aiOutputBox.classList.remove('hidden');
+      setAiStreamingState(true);
+
+      state.aiAbortController = new AbortController();
+
+      try {
+        const resp = await fetch('/api/ai/stream', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt,
+            context,
+            model: els.aiModelSelect.value,
+          }),
+          signal: state.aiAbortController.signal,
+        });
+
+        if (!resp.ok || !resp.body) {
+          throw new Error(`Errore HTTP ${resp.status}`);
+        }
+
+        const reader = resp.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+
+          const lines = buffer.split('\n');
+          buffer = lines.pop() ?? '';
+
+          for (const line of lines) {
+            if (!line.startsWith('data:')) continue;
+            const raw = line.slice(5).trim();
+            if (!raw) continue;
+            try {
+              const evt = JSON.parse(raw);
+              if (evt.error) {
+                state.aiOutput += `\n[Errore: ${evt.error}]`;
+                els.aiOutputText.textContent = state.aiOutput;
+              } else if (evt.token) {
+                state.aiOutput += evt.token;
+                els.aiOutputText.textContent = state.aiOutput;
+              }
+            } catch {
+              // Ignore malformed SSE chunks
+            }
+          }
+        }
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          state.aiOutput += `\n[Errore connessione AI: ${err.message}]`;
+          els.aiOutputText.textContent = state.aiOutput;
+        }
+      } finally {
+        state.aiAbortController = null;
+        setAiStreamingState(false);
+      }
+    }
+
+    function applyAiReplacement() {
+      if (!state.aiOutput) return;
+      const hasSel = state.selection.text.trim().length > 0;
+      if (hasSel) {
+        const { start, end } = state.selection;
+        const before = els.noteEditor.value.slice(0, start);
+        const after = els.noteEditor.value.slice(end);
+        els.noteEditor.value = before + state.aiOutput + after;
+        state.selection = { start, end: start + state.aiOutput.length, text: state.aiOutput };
+      } else {
+        els.noteEditor.value = state.aiOutput;
+      }
+      renderPreview();
+      scheduleSave();
+    }
+
+    function applyAiAppend() {
+      if (!state.aiOutput) return;
+      const current = els.noteEditor.value;
+      const separator = current && !current.endsWith('\n') ? '\n\n' : current ? '\n' : '';
+      els.noteEditor.value = current + separator + state.aiOutput;
+      renderPreview();
+      scheduleSave();
+    }
+
+    // -------------------------------------------------------------------------
+    // Event Listeners
+    // -------------------------------------------------------------------------
+    els.btnNewNote.addEventListener('click', createNewNote);
+    els.btnEmptyNew.addEventListener('click', createNewNote);
+    els.btnToggleSidebar.addEventListener('click', () => toggleSidebar());
+    els.btnDeleteNote.addEventListener('click', deleteActiveNote);
+
+    els.btnCopyAll.addEventListener('click', () => {
+      copyText(els.noteEditor.value, els.btnCopyAll, 'Copia tutto');
+    });
+
+    els.viewButtons.forEach((btn) => {
+      btn.addEventListener('click', () => applyViewMode(btn.dataset.view));
+    });
+
+    els.searchInput.addEventListener('input', () => {
+      if (state.searchTimer) clearTimeout(state.searchTimer);
+      state.searchTimer = setTimeout(() => {
+        fetchNotes(els.searchInput.value.trim());
+      }, 250);
+    });
+
+    els.noteTitle.addEventListener('input', scheduleSave);
+    els.noteEditor.addEventListener('input', () => {
+      captureSelection();
+      renderPreview();
+      scheduleSave();
+    });
+
+    ['mouseup', 'keyup', 'select'].forEach((evtName) => {
+      els.noteEditor.addEventListener(evtName, captureSelection);
+    });
+
+    els.btnToggleAi.addEventListener('click', toggleAiBar);
+    els.btnAiSend.addEventListener('click', () => runAiPrompt(els.aiPromptInput.value));
+    els.btnAiStop.addEventListener('click', () => state.aiAbortController?.abort());
+
+    els.aiPromptInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        runAiPrompt(els.aiPromptInput.value);
+      }
+    });
+
+    els.aiQuickButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        els.aiPromptInput.value = btn.dataset.quick;
+        runAiPrompt(btn.dataset.quick);
+      });
+    });
+
+    els.btnAiCloseOutput.addEventListener('click', () => {
+      els.aiOutputBox.classList.add('hidden');
+    });
+    els.btnAiReplace.addEventListener('click', applyAiReplacement);
+    els.btnAiAppend.addEventListener('click', applyAiAppend);
+    els.btnAiCopy.addEventListener('click', () => {
+      copyText(state.aiOutput, els.btnAiCopy, 'Copia risultato');
+    });
+
+    // -------------------------------------------------------------------------
+    // Bootstrap
+    // -------------------------------------------------------------------------
+    async function init() {
+      applyViewMode('split');
+      await Promise.all([fetchNotes(), loadAiModels()]);
+      if (state.notes.length > 0) {
+        await openNote(state.notes[0].id);
+      } else {
+        setEditorEnabled(false);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

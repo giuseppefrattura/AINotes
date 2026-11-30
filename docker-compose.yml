@@ -1,0 +1,13 @@
+services:
+  ainotes:
+    build: .
+    container_name: ainotes
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8000"
+    volumes:
+      - ./data:/data
+    env_file:
+      - .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
