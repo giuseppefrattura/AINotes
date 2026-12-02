@@ -178,13 +178,22 @@
       >
         <div class="mx-auto max-w-5xl space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-3">
               <span
                 id="ai-context-badge"
                 class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
               >
                 Contesto: Intera nota
               </span>
+              <label class="inline-flex cursor-pointer items-center gap-1.5 text-xs text-slate-600 select-none dark:text-slate-300">
+                <input
+                  id="ai-include-context"
+                  type="checkbox"
+                  checked
+                  class="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-950"
+                />
+                <span>Includi nota/selezione</span>
+              </label>
               <span id="ai-model-error" class="hidden text-xs text-amber-600 dark:text-amber-400"></span>
             </div>
             <div class="flex items-center gap-2">
@@ -340,6 +349,7 @@
       notePreview: document.getElementById('note-preview'),
       aiBar: document.getElementById('ai-bar'),
       aiContextBadge: document.getElementById('ai-context-badge'),
+      aiIncludeContext: document.getElementById('ai-include-context'),
       aiModelError: document.getElementById('ai-model-error'),
       aiModelSelect: document.getElementById('ai-model-select'),
       aiPromptInput: document.getElementById('ai-prompt-input'),
@@ -566,17 +576,25 @@
     }
 
     async function createNewNote() {
-      const resp = await fetch('/api/notes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title: 'Nuova nota', content: '' }),
-      });
-      if (!resp.ok) return;
-      const note = await resp.json();
-      await fetchNotes(els.searchInput.value.trim());
-      await openNote(note.id);
-      els.noteTitle.focus();
-      els.noteTitle.select();
+      try {
+        const resp = await fetch('/api/notes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title: 'Nuova nota', content: '' }),
+        });
+        if (!resp.ok) {
+          const err = await resp.json().catch(() => ({}));
+          throw new Error(err.detail || `Errore HTTP ${resp.status}`);
+        }
+        const note = await resp.json();
+        await fetchNotes(els.searchInput.value.trim());
+        await openNote(note.id);
+        els.noteTitle.focus();
+        els.noteTitle.select();
+      } catch (err) {
+        setSaveStatus('Errore creazione', 'error');
+        window.alert(`Impossibile creare la nota: ${err.message}`);
+      }
     }
 
     async function saveActiveNote() {
@@ -641,6 +659,13 @@
     }
 
     function updateAiContextBadge() {
+      if (!els.aiIncludeContext.checked) {
+        els.aiContextBadge.textContent = 'Contesto: Nessuno';
+        els.aiContextBadge.className =
+          'inline-flex items-center rounded-full bg-slate-200/70 px-2.5 py-0.5 text-xs font-medium text-slate-500 dark:bg-slate-800/70 dark:text-slate-400';
+        return;
+      }
+
       const hasSel = state.selection.text.trim().length > 0;
       if (hasSel) {
         els.aiContextBadge.textContent = 'Contesto: Testo selezionato';
@@ -699,8 +724,13 @@
       const prompt = promptText.trim();
       if (!prompt || state.aiStreaming) return;
 
+      const includeContext = els.aiIncludeContext.checked;
       const hasSel = state.selection.text.trim().length > 0;
-      const context = hasSel ? state.selection.text : els.noteEditor.value;
+      const context = includeContext
+        ? hasSel
+          ? state.selection.text
+          : els.noteEditor.value
+        : '';
 
       state.aiOutput = '';
       els.aiOutputText.textContent = '';
@@ -826,6 +856,7 @@
     });
 
     els.btnToggleAi.addEventListener('click', toggleAiBar);
+    els.aiIncludeContext.addEventListener('change', updateAiContextBadge);
     els.btnAiSend.addEventListener('click', () => runAiPrompt(els.aiPromptInput.value));
     els.btnAiStop.addEventListener('click', () => state.aiAbortController?.abort());
 

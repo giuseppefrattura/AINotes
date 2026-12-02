@@ -162,10 +162,16 @@ def generate_note_id(title: str) -> str:
 
 
 def write_note_atomic(path: Path, text: str) -> None:
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    tmp_path = path.with_suffix(".md.tmp")
-    tmp_path.write_text(text, encoding="utf-8")
-    os.replace(tmp_path, path)
+    try:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        tmp_path = path.with_suffix(".md.tmp")
+        tmp_path.write_text(text, encoding="utf-8")
+        os.replace(tmp_path, path)
+    except OSError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Impossibile scrivere in DATA_DIR ({DATA_DIR}): {exc}. Verifica i permessi (es. chown -R 1000:1000 data).",
+        ) from exc
 
 
 def make_preview(content: str, limit: int = 120) -> str:
