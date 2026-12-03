@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="it">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
   <title>AINotes</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='9' fill='url(%23g)'/%3E%3Ctext x='18' y='22.5' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='13' font-weight='800' letter-spacing='-0.4' fill='%23ffffff'%3EAIN%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='9' fill='url(%23g)'/%3E%3Ctext x='18' y='22.5' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='13' font-weight='800' letter-spacing='-0.4' fill='%23ffffff'%3EAIN%3C/text%3E%3C/svg%3E" />
 
   <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
   <script>
@@ -22,10 +24,18 @@
     };
   </script>
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/styles/github.min.css" media="(prefers-color-scheme: light)" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/styles/github-dark.min.css" media="(prefers-color-scheme: dark)" />
-  <script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/highlight.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/github.min.css"
+    integrity="sha384-eFTL69TLRZTkNfYZOLM+G04821K1qZao/4QLJbet1pP4tcF+fdXq/9CdqAbWRl/L" crossorigin="anonymous"
+    media="(prefers-color-scheme: light)" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/github-dark.min.css"
+    integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH" crossorigin="anonymous"
+    media="(prefers-color-scheme: dark)" />
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"
+    integrity="sha384-H+hy9ULve6xfxRkWIh/YOtvDdpXgV2fmAGQkIDTxIgZwNoaoBal14Di2YTMR6MzR"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/highlight.min.js"
+    integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU"
+    crossorigin="anonymous"></script>
 
   <style>
     :root {
@@ -40,6 +50,7 @@
         width: 8px;
         height: 8px;
       }
+
       ::-webkit-scrollbar-thumb {
         background: #94a3b8;
         border-radius: 9999px;
@@ -59,13 +70,12 @@
     }
   </style>
 </head>
+
 <body class="h-screen overflow-hidden bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
   <div class="flex h-full w-full">
     <!-- Sidebar -->
-    <aside
-      id="sidebar"
-      class="flex h-full w-72 shrink-0 flex-col border-r border-slate-200 bg-slate-50/80 transition-all duration-200 dark:border-slate-800 dark:bg-slate-900/70"
-    >
+    <aside id="sidebar"
+      class="flex h-full w-72 shrink-0 flex-col border-r border-slate-200 bg-slate-50/80 transition-all duration-200 dark:border-slate-800 dark:bg-slate-900/70">
       <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-800">
         <div class="flex items-center gap-2.5">
           <svg class="h-7 w-7 shrink-0 shadow-sm" viewBox="0 0 36 36" fill="none" aria-hidden="true">
@@ -76,15 +86,13 @@
               </linearGradient>
             </defs>
             <rect width="36" height="36" rx="9" fill="url(#ain-logo-grad)" />
-            <text x="18" y="22.5" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="-0.4" fill="#ffffff">AIN</text>
+            <text x="18" y="22.5" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif"
+              font-size="13" font-weight="800" letter-spacing="-0.4" fill="#ffffff">AIN</text>
           </svg>
           <span class="text-sm font-semibold tracking-tight">AINotes</span>
         </div>
-        <button
-          id="btn-new-note"
-          type="button"
-          class="inline-flex items-center gap-1 rounded-md bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
-        >
+        <button id="btn-new-note" type="button"
+          class="inline-flex items-center gap-1 rounded-md bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200">
           <span>+ Nuova</span>
         </button>
       </div>
@@ -92,12 +100,8 @@
       <div class="p-3">
         <label for="search-input" class="sr-only">Cerca note</label>
         <div class="relative">
-          <input
-            id="search-input"
-            type="search"
-            placeholder="Cerca note e snippet…"
-            class="w-full rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:placeholder-slate-500"
-          />
+          <input id="search-input" type="search" placeholder="Cerca note e snippet…"
+            class="w-full rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:placeholder-slate-500" />
         </div>
       </div>
 
@@ -107,125 +111,90 @@
     <!-- Main Workspace -->
     <main class="flex min-w-0 flex-1 flex-col">
       <!-- Top Toolbar -->
-      <header class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-2.5 dark:border-slate-800 dark:bg-slate-950">
+      <header
+        class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-2.5 dark:border-slate-800 dark:bg-slate-950">
         <div class="flex min-w-0 flex-1 items-center gap-2">
-          <button
-            id="btn-toggle-sidebar"
-            type="button"
-            title="Mostra/nascondi sidebar"
+          <button id="btn-toggle-sidebar" type="button" title="Mostra/nascondi sidebar"
             aria-label="Mostra o nascondi sidebar"
-            class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
-          >
+            class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800">
             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
 
-          <input
-            id="note-title"
-            type="text"
-            placeholder="Titolo nota…"
-            disabled
-            class="min-w-0 flex-1 truncate rounded-md border border-transparent bg-transparent px-2 py-1 text-base font-semibold text-slate-900 placeholder-slate-400 focus:border-slate-300 focus:bg-slate-50 focus:outline-none disabled:opacity-50 dark:text-slate-100 dark:focus:border-slate-700 dark:focus:bg-slate-900"
-          />
+          <input id="note-title" type="text" placeholder="Titolo nota…" disabled
+            class="min-w-0 flex-1 truncate rounded-md border border-transparent bg-transparent px-2 py-1 text-base font-semibold text-slate-900 placeholder-slate-400 focus:border-slate-300 focus:bg-slate-50 focus:outline-none disabled:opacity-50 dark:text-slate-100 dark:focus:border-slate-700 dark:focus:bg-slate-900" />
 
-          <span id="save-status" class="hidden shrink-0 text-xs text-slate-400 sm:inline"></span>
+          <span id="save-status" class="inline-block shrink-0 text-xs text-slate-400"></span>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5">
           <!-- View Mode Switcher -->
-          <div class="inline-flex rounded-md border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-800 dark:bg-slate-900" role="group" aria-label="Modalità vista">
-            <button type="button" data-view="split" class="view-btn rounded px-2.5 py-1 text-xs font-medium">Split</button>
-            <button type="button" data-view="write" class="view-btn rounded px-2.5 py-1 text-xs font-medium">Scrivi</button>
-            <button type="button" data-view="preview" class="view-btn rounded px-2.5 py-1 text-xs font-medium">Anteprima</button>
+          <div
+            class="inline-flex rounded-md border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-800 dark:bg-slate-900"
+            role="group" aria-label="Modalità vista">
+            <button type="button" data-view="split"
+              class="view-btn rounded px-2.5 py-1 text-xs font-medium">Split</button>
+            <button type="button" data-view="write"
+              class="view-btn rounded px-2.5 py-1 text-xs font-medium">Scrivi</button>
+            <button type="button" data-view="preview"
+              class="view-btn rounded px-2.5 py-1 text-xs font-medium">Anteprima</button>
           </div>
 
-          <button
-            id="btn-toggle-ai"
-            type="button"
-            disabled
-            class="inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100 disabled:opacity-40 dark:border-indigo-800/70 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60"
-          >
+          <button id="btn-toggle-ai" type="button" disabled
+            class="inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100 disabled:opacity-40 dark:border-indigo-800/70 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60">
             <span>✦ Chiedi all'AI</span>
           </button>
 
-          <button
-            id="btn-copy-all"
-            type="button"
-            disabled
-            class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-          >
+          <button id="btn-copy-all" type="button" disabled
+            class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
             Copia tutto
           </button>
 
-          <button
-            id="btn-delete-note"
-            type="button"
-            disabled
-            title="Elimina nota"
-            aria-label="Elimina nota"
-            class="inline-flex items-center justify-center rounded-md border border-slate-200 px-2 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 disabled:opacity-40 dark:border-slate-700 dark:text-rose-400 dark:hover:bg-rose-950/50"
-          >
+          <button id="btn-delete-note" type="button" disabled title="Elimina nota" aria-label="Elimina nota"
+            class="inline-flex items-center justify-center rounded-md border border-slate-200 px-2 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 disabled:opacity-40 dark:border-slate-700 dark:text-rose-400 dark:hover:bg-rose-950/50">
             Elimina
           </button>
         </div>
       </header>
 
       <!-- Contextual AI Command Bar -->
-      <section
-        id="ai-bar"
-        class="hidden border-b border-indigo-200/80 bg-indigo-50/50 px-4 py-3 dark:border-indigo-900/60 dark:bg-slate-900/90"
-      >
+      <section id="ai-bar"
+        class="hidden border-b border-indigo-200/80 bg-indigo-50/50 px-4 py-3 dark:border-indigo-900/60 dark:bg-slate-900/90">
         <div class="mx-auto max-w-5xl space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-3">
-              <span
-                id="ai-context-badge"
-                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
-              >
+              <span id="ai-context-badge"
+                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium">
                 Contesto: Intera nota
               </span>
-              <label class="inline-flex cursor-pointer items-center gap-1.5 text-xs text-slate-600 select-none dark:text-slate-300">
-                <input
-                  id="ai-include-context"
-                  type="checkbox"
-                  checked
-                  class="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-950"
-                />
+              <label
+                class="inline-flex cursor-pointer items-center gap-1.5 text-xs text-slate-600 select-none dark:text-slate-300">
+                <input id="ai-include-context" type="checkbox" checked
+                  class="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-950" />
                 <span>Includi nota/selezione</span>
               </label>
               <span id="ai-model-error" class="hidden text-xs text-amber-600 dark:text-amber-400"></span>
             </div>
             <div class="flex items-center gap-2">
               <label for="ai-model-select" class="text-xs text-slate-500 dark:text-slate-400">Modello:</label>
-              <select
-                id="ai-model-select"
-                class="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-800 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
-              >
+              <select id="ai-model-select"
+                class="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-800 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200">
                 <option value="auto">auto</option>
               </select>
             </div>
           </div>
 
           <div class="flex gap-2">
-            <input
-              id="ai-prompt-input"
-              type="text"
+            <input id="ai-prompt-input" type="text"
               placeholder="Chiedi all'AI cosa fare con il contesto selezionato… (Invio per inviare)"
-              class="min-w-0 flex-1 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:placeholder-slate-500"
-            />
-            <button
-              id="btn-ai-send"
-              type="button"
-              class="rounded-md bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-            >
+              class="min-w-0 flex-1 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:placeholder-slate-500" />
+            <button id="btn-ai-send" type="button"
+              class="rounded-md bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
               Invia
             </button>
-            <button
-              id="btn-ai-stop"
-              type="button"
-              class="hidden rounded-md bg-rose-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-rose-500"
-            >
+            <button id="btn-ai-stop" type="button"
+              class="hidden rounded-md bg-rose-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-rose-500">
               Stop
             </button>
           </div>
@@ -233,40 +202,49 @@
           <!-- Quick Prompts -->
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-xs text-slate-500 dark:text-slate-400">Rapidi:</span>
-            <button type="button" data-quick="Riassumi in punti chiave concisi" class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Riassumi</button>
-            <button type="button" data-quick="Migliora chiarezza, grammatica e stile mantenendo il significato" class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Migliora testo</button>
-            <button type="button" data-quick="Formatta e struttura il contenuto in Markdown pulito con titoli e blocchi di codice" class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Formatta Markdown</button>
-            <button type="button" data-quick="Spiega cosa fa questo codice passo per passo e segnala eventuali bug" class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Spiega codice</button>
-            <button type="button" data-quick="Traduci in inglese se è in italiano, oppure in italiano se è in inglese" class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Traduci EN/IT</button>
+            <button type="button" data-quick="Riassumi in punti chiave concisi"
+              class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Riassumi</button>
+            <button type="button" data-quick="Migliora chiarezza, grammatica e stile mantenendo il significato"
+              class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Migliora
+              testo</button>
+            <button type="button"
+              data-quick="Formatta e struttura il contenuto in Markdown pulito con titoli e blocchi di codice"
+              class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Formatta
+              Markdown</button>
+            <button type="button" data-quick="Spiega cosa fa questo codice passo per passo e segnala eventuali bug"
+              class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Spiega
+              codice</button>
+            <button type="button" data-quick="Traduci in inglese se è in italiano, oppure in italiano se è in inglese"
+              class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Traduci
+              EN/IT</button>
+            <button id="btn-ai-summarize-yt" type="button"
+              class="hidden rounded-md border border-rose-200 bg-rose-50 px-2 py-1 text-xs font-medium text-rose-700 hover:bg-rose-100 dark:border-rose-900/70 dark:bg-rose-950/50 dark:text-rose-300 dark:hover:bg-rose-900/60">▶
+              Riassumi video YouTube</button>
           </div>
 
           <!-- Streaming Output Box -->
-          <div id="ai-output-box" class="hidden rounded-lg border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-950">
+          <div id="ai-output-box"
+            class="hidden rounded-lg border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-950">
             <div class="mb-2 flex items-center justify-between">
-              <span id="ai-stream-status" class="text-xs font-medium text-indigo-600 dark:text-indigo-400">Risposta AI</span>
-              <button id="btn-ai-close-output" type="button" class="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">Chiudi</button>
+              <span id="ai-stream-status" class="text-xs font-medium text-indigo-600 dark:text-indigo-400">Risposta
+                AI</span>
+              <button id="btn-ai-close-output" type="button"
+                class="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">Chiudi</button>
             </div>
-            <pre id="ai-output-text" class="max-h-64 overflow-y-auto whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-slate-800 dark:text-slate-200"></pre>
-            <div id="ai-output-actions" class="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-2.5 dark:border-slate-800">
-              <button
-                id="btn-ai-replace"
-                type="button"
-                class="rounded-md bg-slate-900 px-2.5 py-1 text-xs font-medium text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
-              >
-                Sostituisci selezione/nota
+            <pre id="ai-output-text"
+              class="max-h-64 overflow-y-auto whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-slate-800 dark:text-slate-200"></pre>
+            <div id="ai-output-actions"
+              class="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-2.5 dark:border-slate-800">
+              <button id="btn-ai-replace" type="button"
+                class="rounded-md bg-slate-900 px-2.5 py-1 text-xs font-medium text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200">
+                Sostituisci nota
               </button>
-              <button
-                id="btn-ai-append"
-                type="button"
-                class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-              >
+              <button id="btn-ai-append" type="button"
+                class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
                 Inserisci in fondo
               </button>
-              <button
-                id="btn-ai-copy"
-                type="button"
-                class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-              >
+              <button id="btn-ai-copy" type="button"
+                class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
                 Copia risultato
               </button>
             </div>
@@ -278,18 +256,23 @@
       <div id="empty-state" class="flex flex-1 flex-col items-center justify-center p-8 text-center">
         <div class="max-w-sm space-y-3">
           <svg class="mx-auto h-12 w-12 shadow-sm" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <rect width="36" height="36" rx="9" fill="url(#ain-logo-grad)" />
-            <text x="18" y="22.5" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="-0.4" fill="#ffffff">AIN</text>
+            <defs>
+              <linearGradient id="ain-logo-grad-empty" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4f46e5" />
+                <stop offset="100%" stop-color="#0f172a" />
+              </linearGradient>
+            </defs>
+            <rect width="36" height="36" rx="9" fill="url(#ain-logo-grad-empty)" />
+            <text x="18" y="22.5" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif"
+              font-size="13" font-weight="800" letter-spacing="-0.4" fill="#ffffff">AIN</text>
           </svg>
           <h1 class="text-lg font-semibold">Nessuna nota selezionata</h1>
           <p class="text-sm text-slate-500 dark:text-slate-400">
-            Seleziona una nota dalla barra laterale oppure creane una nuova per iniziare a scrivere Markdown e snippet di codice.
+            Seleziona una nota dalla barra laterale oppure creane una nuova per iniziare a scrivere Markdown e snippet
+            di codice.
           </p>
-          <button
-            id="btn-empty-new"
-            type="button"
-            class="inline-flex items-center rounded-md bg-slate-900 px-3.5 py-2 text-sm font-medium text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
-          >
+          <button id="btn-empty-new" type="button"
+            class="inline-flex items-center rounded-md bg-slate-900 px-3.5 py-2 text-sm font-medium text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200">
             + Crea prima nota
           </button>
         </div>
@@ -297,17 +280,17 @@
 
       <!-- Editor & Preview Area -->
       <div id="workspace" class="hidden min-h-0 flex-1 grid-cols-1 md:grid-cols-2">
-        <div id="editor-pane" class="flex min-h-0 flex-col border-b border-slate-200 md:border-b-0 md:border-r dark:border-slate-800">
+        <div id="editor-pane"
+          class="flex min-h-0 flex-col border-b border-slate-200 md:border-b-0 md:border-r dark:border-slate-800">
           <label for="note-editor" class="sr-only">Contenuto Markdown</label>
-          <textarea
-            id="note-editor"
-            placeholder="Scrivi qui in Markdown… (usa ```linguaggio per i blocchi di codice)"
-            class="h-full w-full flex-1 resize-none bg-white p-5 font-mono text-sm leading-relaxed text-slate-800 placeholder-slate-400 focus:outline-none dark:bg-slate-950 dark:text-slate-200 dark:placeholder-slate-600"
-          ></textarea>
+          <textarea id="note-editor" placeholder="Scrivi qui in Markdown… (usa ```linguaggio per i blocchi di codice)"
+            class="h-full w-full flex-1 resize-none bg-white p-5 font-mono text-sm leading-relaxed text-slate-800 placeholder-slate-400 focus:outline-none dark:bg-slate-950 dark:text-slate-200 dark:placeholder-slate-600"></textarea>
         </div>
 
         <div id="preview-pane" class="min-h-0 overflow-y-auto bg-white p-6 dark:bg-slate-950">
-          <article id="note-preview" class="prose prose-slate max-w-none dark:prose-invert prose-pre:bg-slate-100 prose-pre:text-slate-900 dark:prose-pre:bg-slate-900 dark:prose-pre:text-slate-100"></article>
+          <article id="note-preview"
+            class="prose prose-slate max-w-none dark:prose-invert prose-pre:bg-slate-100 prose-pre:text-slate-900 dark:prose-pre:bg-slate-900 dark:prose-pre:text-slate-100">
+          </article>
         </div>
       </div>
     </main>
@@ -321,11 +304,20 @@
       sidebarOpen: true,
       saveTimer: null,
       searchTimer: null,
+      openSeq: 0,
+      saveSeq: 0,
+      renderSeq: 0,
+      hasUnsavedChanges: false,
       selection: { start: 0, end: 0, text: '' },
       aiOpen: false,
       aiStreaming: false,
       aiAbortController: null,
       aiOutput: '',
+      aiNoteId: null,
+      aiUsedContext: true,
+      aiSelectionSnapshot: null,
+      aiHadError: false,
+      detectedYouTube: null,
     };
 
     const els = {
@@ -355,6 +347,7 @@
       aiPromptInput: document.getElementById('ai-prompt-input'),
       btnAiSend: document.getElementById('btn-ai-send'),
       btnAiStop: document.getElementById('btn-ai-stop'),
+      btnAiSummarizeYt: document.getElementById('btn-ai-summarize-yt'),
       aiQuickButtons: document.querySelectorAll('.ai-quick-btn'),
       aiOutputBox: document.getElementById('ai-output-box'),
       aiStreamStatus: document.getElementById('ai-stream-status'),
@@ -366,13 +359,34 @@
     };
 
     // -------------------------------------------------------------------------
-    // Safe HTML Sanitization (Native Sanitizer API + DOMPurify fallback)
+    // Safe HTML Sanitization (Native Sanitizer API + DOMPurify SRI fallback)
     // -------------------------------------------------------------------------
-    let domPurifyPromise;
-    async function loadDOMPurify() {
-      domPurifyPromise ??= import('https://cdn.jsdelivr.net/npm/dompurify@3/+esm').then(
-        (mod) => mod.default ?? mod
-      );
+    let domPurifyPromise = null;
+    function loadDOMPurify() {
+      if (window.DOMPurify) return Promise.resolve(window.DOMPurify);
+      if (domPurifyPromise) return domPurifyPromise;
+
+      domPurifyPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js';
+        script.integrity = 'sha384-eEu5CTj3qGvu9PdJuS+YlkNi7d2XxQROAFYOr59zgObtlcux1ae1Il3u7jvdCSWu';
+        script.crossOrigin = 'anonymous';
+        script.onload = () => {
+          if (window.DOMPurify) {
+            resolve(window.DOMPurify);
+          } else {
+            domPurifyPromise = null;
+            reject(new Error('DOMPurify unavailable after load'));
+          }
+        };
+        script.onerror = () => {
+          domPurifyPromise = null;
+          script.remove();
+          reject(new Error('Failed to load DOMPurify'));
+        };
+        document.head.appendChild(script);
+      });
+
       return domPurifyPromise;
     }
 
@@ -406,22 +420,46 @@
     }
 
     async function copyText(text, buttonEl, defaultLabel) {
-      try {
-        await navigator.clipboard.writeText(text);
-        if (buttonEl) {
-          buttonEl.textContent = 'Copiato!';
-          setTimeout(() => {
-            buttonEl.textContent = defaultLabel;
-          }, 1500);
+      let copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch {
+          copied = false;
         }
-      } catch {
-        // Fallback if clipboard API fails
+      }
+
+      if (!copied) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch {
+          copied = false;
+        } finally {
+          textarea.remove();
+        }
+      }
+
+      if (buttonEl) {
+        buttonEl.textContent = copied ? 'Copiato!' : 'Copia fallita';
+        setTimeout(() => {
+          buttonEl.textContent = defaultLabel;
+        }, 1500);
       }
     }
 
     function setSaveStatus(text, tone = 'muted') {
       els.saveStatus.textContent = text;
-      els.saveStatus.className = 'hidden shrink-0 text-xs sm:inline ';
+      els.saveStatus.className = 'inline-block shrink-0 text-xs ';
       if (tone === 'error') {
         els.saveStatus.className += 'text-rose-500';
       } else if (tone === 'saving') {
@@ -432,12 +470,180 @@
     }
 
     // -------------------------------------------------------------------------
-    // Markdown Rendering + Code Block Copy Buttons
+    // YouTube Helpers & Embed Cards
+    // -------------------------------------------------------------------------
+    const YOUTUBE_ALLOWED_HOSTS = new Set([
+      'youtube.com',
+      'www.youtube.com',
+      'm.youtube.com',
+      'music.youtube.com',
+      'youtu.be',
+    ]);
+    const YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{11}$/;
+
+    function extractYouTubeVideoId(rawUrl) {
+      let parsed;
+      try {
+        parsed = new URL(rawUrl.trim());
+      } catch {
+        return null;
+      }
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+      const host = parsed.hostname.toLowerCase();
+      if (!YOUTUBE_ALLOWED_HOSTS.has(host)) return null;
+
+      const parts = parsed.pathname.split('/').filter(Boolean);
+      let candidate = null;
+      if (host === 'youtu.be') {
+        candidate = parts[0] || null;
+      } else if (parsed.pathname === '/watch') {
+        candidate = parsed.searchParams.get('v');
+      } else if (parts.length >= 2 && ['shorts', 'embed', 'live'].includes(parts[0])) {
+        candidate = parts[1];
+      }
+      return candidate && YOUTUBE_ID_RE.test(candidate) ? candidate : null;
+    }
+
+    function findFirstYouTubeLink(text) {
+      if (!text) return null;
+      const matches = text.match(/https?:\/\/[^\s)>\]]+/g) || [];
+      for (const raw of matches) {
+        const cleaned = raw.replace(/[.,;!?]+$/, '');
+        const videoId = extractYouTubeVideoId(cleaned);
+        if (videoId) return { url: cleaned, videoId };
+      }
+      return null;
+    }
+
+    function createYouTubeCard(url, videoId, occurrenceIndex) {
+      const card = document.createElement('div');
+      card.className =
+        'yt-embed-card not-prose my-4 overflow-hidden rounded-xl border border-slate-200 bg-slate-50 shadow-sm dark:border-slate-800 dark:bg-slate-900/70';
+
+      const header = document.createElement('div');
+      header.className =
+        'flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-3 py-2 dark:border-slate-800';
+
+      const left = document.createElement('div');
+      left.className = 'flex min-w-0 flex-1 items-center gap-2';
+
+      const badge = document.createElement('span');
+      badge.className =
+        'inline-flex shrink-0 items-center rounded bg-rose-600 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white';
+      badge.textContent = 'YouTube';
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.className = 'min-w-0 truncate text-xs text-slate-600 hover:underline dark:text-slate-300';
+      link.textContent = url;
+
+      left.append(badge, link);
+
+      const summarizeBtn = document.createElement('button');
+      summarizeBtn.type = 'button';
+      summarizeBtn.className =
+        'inline-flex shrink-0 items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-indigo-800/70 dark:bg-indigo-950/70 dark:text-indigo-300 dark:hover:bg-indigo-900/70';
+      summarizeBtn.textContent = '✦ Riassumi video';
+      summarizeBtn.addEventListener('click', () => {
+        summarizeYouTubeVideo(url, videoId, occurrenceIndex, summarizeBtn);
+      });
+
+      header.append(left, summarizeBtn);
+
+      const frameWrap = document.createElement('div');
+      frameWrap.className = 'aspect-video w-full bg-black';
+
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}`;
+      iframe.title = 'Video YouTube';
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.className = 'h-full w-full border-0';
+
+      frameWrap.appendChild(iframe);
+      card.append(header, frameWrap);
+      return card;
+    }
+
+    function insertSummaryBelowYouTubeLink(markdown, videoId, occurrenceIndex, summaryBlock) {
+      const eol = markdown.includes('\r\n') ? '\r\n' : '\n';
+      const lines = markdown.split(/\r?\n/);
+      const matchingLineIndices = [];
+
+      for (let i = 0; i < lines.length; i += 1) {
+        const urls = lines[i].match(/https?:\/\/[^\s)>\]]+/g) || [];
+        const hasTarget = urls.some((raw) => {
+          const cleaned = raw.replace(/[.,;!?]+$/, '');
+          return extractYouTubeVideoId(cleaned) === videoId;
+        });
+        if (hasTarget) {
+          matchingLineIndices.push(i);
+        }
+      }
+
+      if (matchingLineIndices.length === 0) return null;
+      const targetLineIdx =
+        matchingLineIndices[occurrenceIndex] ?? matchingLineIndices[0];
+
+      const before = lines.slice(0, targetLineIdx + 1);
+      const after = lines.slice(targetLineIdx + 1);
+      const blockLines = summaryBlock.split(/\r?\n/);
+      const nextLines = [...before, '', ...blockLines];
+      if (after.length > 0 && after[0].trim() !== '') {
+        nextLines.push('');
+      }
+      nextLines.push(...after);
+      return nextLines.join(eol);
+    }
+
+    // -------------------------------------------------------------------------
+    // Markdown Rendering + Code Block Copy Buttons + YouTube Embeds
     // -------------------------------------------------------------------------
     async function renderPreview() {
+      const seq = ++state.renderSeq;
       const md = els.noteEditor.value || '';
       const rawHtml = marked.parse(md);
       await safeSetHTML(els.notePreview, rawHtml);
+      if (seq !== state.renderSeq) return;
+
+      els.notePreview.querySelectorAll('a[href]').forEach((anchor) => {
+        const href = anchor.getAttribute('href') || '';
+        if (/^https?:\/\//i.test(href)) {
+          anchor.setAttribute('target', '_blank');
+          anchor.setAttribute('rel', 'noopener noreferrer');
+        }
+      });
+
+      const occurrenceByVideoId = new Map();
+      Array.from(els.notePreview.querySelectorAll('a[href]')).forEach((anchor) => {
+        if (anchor.closest('.yt-embed-card')) return;
+        const href = anchor.getAttribute('href') || '';
+        const videoId = extractYouTubeVideoId(href);
+        if (!videoId) return;
+
+        const occurrenceIndex = occurrenceByVideoId.get(videoId) ?? 0;
+        occurrenceByVideoId.set(videoId, occurrenceIndex + 1);
+
+        const card = createYouTubeCard(href, videoId, occurrenceIndex);
+        const parent = anchor.parentElement;
+        if (parent && parent.tagName === 'P') {
+          const onlyLinkInParagraph = Array.from(parent.childNodes).every(
+            (node) => node === anchor || (node.nodeType === Node.TEXT_NODE && !node.textContent.trim())
+          );
+          if (onlyLinkInParagraph) {
+            parent.replaceWith(card);
+            return;
+          }
+          parent.insertAdjacentElement('afterend', card);
+          return;
+        }
+        anchor.insertAdjacentElement('afterend', card);
+      });
 
       els.notePreview.querySelectorAll('pre').forEach((pre) => {
         const code = pre.querySelector('code');
@@ -509,11 +715,10 @@
         const isActive = note.id === state.activeId;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `w-full rounded-md px-3 py-2 text-left transition ${
-          isActive
+        btn.className = `w-full rounded-md px-3 py-2 text-left transition ${isActive
             ? 'bg-slate-200/80 text-slate-900 dark:bg-slate-800 dark:text-slate-100'
             : 'text-slate-700 hover:bg-slate-200/50 dark:text-slate-300 dark:hover:bg-slate-800/50'
-        }`;
+          }`;
 
         const titleEl = document.createElement('div');
         titleEl.className = 'truncate text-sm font-medium';
@@ -555,24 +760,36 @@
     }
 
     async function openNote(noteId) {
+      resetAiOutput();
       if (state.saveTimer) {
         clearTimeout(state.saveTimer);
+        state.saveTimer = null;
         await saveActiveNote();
       }
 
-      const resp = await fetch(`/api/notes/${encodeURIComponent(noteId)}`);
-      if (!resp.ok) return;
-      const note = await resp.json();
+      const reqSeq = ++state.openSeq;
+      try {
+        const resp = await fetch(`/api/notes/${encodeURIComponent(noteId)}`);
+        if (!resp.ok) {
+          setSaveStatus('Errore apertura nota', 'error');
+          return;
+        }
+        const note = await resp.json();
+        if (reqSeq !== state.openSeq) return;
 
-      state.activeId = note.id;
-      els.noteTitle.value = note.title;
-      els.noteEditor.value = note.content;
-      state.selection = { start: 0, end: 0, text: '' };
-      updateAiContextBadge();
-      setEditorEnabled(true);
-      setSaveStatus('Salvato');
-      renderNotesList();
-      await renderPreview();
+        state.activeId = note.id;
+        state.hasUnsavedChanges = false;
+        els.noteTitle.value = note.title;
+        els.noteEditor.value = note.content;
+        state.selection = { start: 0, end: 0, text: '' };
+        updateAiContextBadge();
+        setEditorEnabled(true);
+        setSaveStatus('Salvato');
+        renderNotesList();
+        await renderPreview();
+      } catch {
+        setSaveStatus('Errore apertura nota', 'error');
+      }
     }
 
     async function createNewNote() {
@@ -598,26 +815,34 @@
     }
 
     async function saveActiveNote() {
-      if (!state.activeId) return;
+      const noteId = state.activeId;
+      if (!noteId) return;
+      const title = els.noteTitle.value || 'Senza titolo';
+      const content = els.noteEditor.value;
+      const reqSeq = ++state.saveSeq;
+
       setSaveStatus('Salvataggio…', 'saving');
       try {
-        const resp = await fetch(`/api/notes/${encodeURIComponent(state.activeId)}`, {
+        const resp = await fetch(`/api/notes/${encodeURIComponent(noteId)}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            title: els.noteTitle.value || 'Senza titolo',
-            content: els.noteEditor.value,
-          }),
+          body: JSON.stringify({ title, content }),
         });
         if (!resp.ok) throw new Error('Save failed');
-        setSaveStatus('Salvato');
+        if (reqSeq === state.saveSeq && state.saveTimer === null && state.activeId === noteId) {
+          state.hasUnsavedChanges = false;
+          setSaveStatus('Salvato');
+        }
         await fetchNotes(els.searchInput.value.trim());
       } catch {
-        setSaveStatus('Errore salvataggio', 'error');
+        if (reqSeq === state.saveSeq && state.activeId === noteId) {
+          setSaveStatus('Errore salvataggio', 'error');
+        }
       }
     }
 
     function scheduleSave() {
+      state.hasUnsavedChanges = true;
       setSaveStatus('Modificato…');
       if (state.saveTimer) clearTimeout(state.saveTimer);
       state.saveTimer = setTimeout(() => {
@@ -627,23 +852,39 @@
     }
 
     async function deleteActiveNote() {
-      if (!state.activeId) return;
+      const noteId = state.activeId;
+      if (!noteId) return;
       const title = els.noteTitle.value || 'questa nota';
       if (!window.confirm(`Eliminare "${title}"? L'azione è irreversibile.`)) return;
 
-      const resp = await fetch(`/api/notes/${encodeURIComponent(state.activeId)}`, {
-        method: 'DELETE',
-      });
-      if (!resp.ok) return;
+      if (state.saveTimer) {
+        clearTimeout(state.saveTimer);
+        state.saveTimer = null;
+      }
+      state.hasUnsavedChanges = false;
+      resetAiOutput();
 
-      state.activeId = null;
-      els.noteTitle.value = '';
-      els.noteEditor.value = '';
-      setSaveStatus('');
-      setEditorEnabled(false);
-      await fetchNotes(els.searchInput.value.trim());
-      if (state.notes.length > 0) {
-        await openNote(state.notes[0].id);
+      try {
+        const resp = await fetch(`/api/notes/${encodeURIComponent(noteId)}`, {
+          method: 'DELETE',
+        });
+        if (!resp.ok) {
+          const err = await resp.json().catch(() => ({}));
+          throw new Error(err.detail || `Errore HTTP ${resp.status}`);
+        }
+
+        state.activeId = null;
+        els.noteTitle.value = '';
+        els.noteEditor.value = '';
+        setSaveStatus('');
+        setEditorEnabled(false);
+        await fetchNotes(els.searchInput.value.trim());
+        if (state.notes.length > 0) {
+          await openNote(state.notes[0].id);
+        }
+      } catch (err) {
+        setSaveStatus('Errore eliminazione', 'error');
+        window.alert(`Impossibile eliminare la nota: ${err.message}`);
       }
     }
 
@@ -659,14 +900,19 @@
     }
 
     function updateAiContextBadge() {
-      if (!els.aiIncludeContext.checked) {
+      const includeContext = els.aiIncludeContext.checked;
+      const hasSel = state.selection.text.trim().length > 0;
+      const contextSource = includeContext && hasSel ? state.selection.text : els.noteEditor.value;
+      state.detectedYouTube = findFirstYouTubeLink(contextSource);
+      els.btnAiSummarizeYt.classList.toggle('hidden', !state.detectedYouTube);
+
+      if (!includeContext) {
         els.aiContextBadge.textContent = 'Contesto: Nessuno';
         els.aiContextBadge.className =
           'inline-flex items-center rounded-full bg-slate-200/70 px-2.5 py-0.5 text-xs font-medium text-slate-500 dark:bg-slate-800/70 dark:text-slate-400';
         return;
       }
 
-      const hasSel = state.selection.text.trim().length > 0;
       if (hasSel) {
         els.aiContextBadge.textContent = 'Contesto: Testo selezionato';
         els.aiContextBadge.className =
@@ -713,16 +959,76 @@
       }
     }
 
+    function updateAiActionButtons() {
+      const canApply =
+        !state.aiStreaming &&
+        !state.aiHadError &&
+        state.aiOutput.length > 0 &&
+        state.aiNoteId === state.activeId;
+      els.btnAiReplace.disabled = !canApply;
+      els.btnAiAppend.disabled = !canApply;
+      els.btnAiCopy.disabled = state.aiStreaming || state.aiOutput.length === 0;
+      els.btnAiReplace.textContent = state.aiSelectionSnapshot
+        ? 'Sostituisci selezione'
+        : 'Sostituisci nota';
+    }
+
+    function resetAiOutput() {
+      if (state.aiAbortController) {
+        state.aiAbortController.abort();
+        state.aiAbortController = null;
+      }
+      state.aiStreaming = false;
+      state.aiOutput = '';
+      state.aiNoteId = null;
+      state.aiSelectionSnapshot = null;
+      state.aiHadError = false;
+      els.aiOutputText.textContent = '';
+      els.aiOutputBox.classList.add('hidden');
+      setAiStreamingState(false);
+    }
+
     function setAiStreamingState(streaming) {
       state.aiStreaming = streaming;
       els.btnAiSend.classList.toggle('hidden', streaming);
       els.btnAiStop.classList.toggle('hidden', !streaming);
-      els.aiStreamStatus.textContent = streaming ? 'Generazione in corso…' : 'Risposta AI';
+      els.aiStreamStatus.textContent = streaming
+        ? 'Generazione in corso…'
+        : state.aiHadError
+          ? 'Errore AI'
+          : 'Risposta AI';
+      updateAiActionButtons();
+    }
+
+    async function readSseStream(resp, onEvent) {
+      const reader = resp.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+
+        const lines = buffer.split('\n');
+        buffer = lines.pop() ?? '';
+
+        for (const line of lines) {
+          if (!line.startsWith('data:')) continue;
+          const raw = line.slice(5).trim();
+          if (!raw) continue;
+          try {
+            onEvent(JSON.parse(raw));
+          } catch {
+            // Ignore malformed SSE chunks
+          }
+        }
+      }
     }
 
     async function runAiPrompt(promptText) {
       const prompt = promptText.trim();
-      if (!prompt || state.aiStreaming) return;
+      if (!prompt || state.aiStreaming || !state.activeId) return;
 
       const includeContext = els.aiIncludeContext.checked;
       const hasSel = state.selection.text.trim().length > 0;
@@ -732,12 +1038,17 @@
           : els.noteEditor.value
         : '';
 
+      state.aiNoteId = state.activeId;
+      state.aiUsedContext = includeContext;
+      state.aiSelectionSnapshot = includeContext && hasSel ? { ...state.selection } : null;
+      state.aiHadError = false;
       state.aiOutput = '';
       els.aiOutputText.textContent = '';
       els.aiOutputBox.classList.remove('hidden');
       setAiStreamingState(true);
 
-      state.aiAbortController = new AbortController();
+      const controller = new AbortController();
+      state.aiAbortController = controller;
 
       try {
         const resp = await fetch('/api/ai/stream', {
@@ -748,72 +1059,188 @@
             context,
             model: els.aiModelSelect.value,
           }),
-          signal: state.aiAbortController.signal,
+          signal: controller.signal,
         });
 
         if (!resp.ok || !resp.body) {
           throw new Error(`Errore HTTP ${resp.status}`);
         }
 
-        const reader = resp.body.getReader();
-        const decoder = new TextDecoder();
-        let buffer = '';
-
-        while (true) {
-          const { value, done } = await reader.read();
-          if (done) break;
-          buffer += decoder.decode(value, { stream: true });
-
-          const lines = buffer.split('\n');
-          buffer = lines.pop() ?? '';
-
-          for (const line of lines) {
-            if (!line.startsWith('data:')) continue;
-            const raw = line.slice(5).trim();
-            if (!raw) continue;
-            try {
-              const evt = JSON.parse(raw);
-              if (evt.error) {
-                state.aiOutput += `\n[Errore: ${evt.error}]`;
-                els.aiOutputText.textContent = state.aiOutput;
-              } else if (evt.token) {
-                state.aiOutput += evt.token;
-                els.aiOutputText.textContent = state.aiOutput;
-              }
-            } catch {
-              // Ignore malformed SSE chunks
-            }
+        await readSseStream(resp, (evt) => {
+          if (evt.error) {
+            state.aiHadError = true;
+            state.aiOutput += (state.aiOutput ? '\n' : '') + `[Errore: ${evt.error}]`;
+            els.aiOutputText.textContent = state.aiOutput;
+          } else if (evt.token) {
+            state.aiOutput += evt.token;
+            els.aiOutputText.textContent = state.aiOutput;
           }
-        }
+        });
       } catch (err) {
         if (err.name !== 'AbortError') {
-          state.aiOutput += `\n[Errore connessione AI: ${err.message}]`;
+          state.aiHadError = true;
+          state.aiOutput += (state.aiOutput ? '\n' : '') + `[Errore connessione AI: ${err.message}]`;
           els.aiOutputText.textContent = state.aiOutput;
         }
       } finally {
-        state.aiAbortController = null;
-        setAiStreamingState(false);
+        if (state.aiAbortController === controller) {
+          state.aiAbortController = null;
+          setAiStreamingState(false);
+        }
+      }
+    }
+
+    async function summarizeYouTubeVideo(url, videoId, occurrenceIndex = 0, triggerBtn = null) {
+      if (state.aiStreaming || !state.activeId) return;
+
+      const targetNoteId = state.activeId;
+      const controller = new AbortController();
+      state.aiAbortController = controller;
+      state.aiNoteId = targetNoteId;
+      state.aiUsedContext = false;
+      state.aiSelectionSnapshot = null;
+      state.aiHadError = false;
+      state.aiOutput = '';
+      els.aiOutputText.textContent = '';
+
+      if (!state.aiOpen) {
+        state.aiOpen = true;
+        els.aiBar.classList.remove('hidden');
+      }
+      els.aiOutputBox.classList.remove('hidden');
+      setAiStreamingState(true);
+      els.aiStreamStatus.textContent = 'Estrazione sottotitoli YouTube…';
+
+      const originalBtnLabel = triggerBtn ? triggerBtn.textContent : '';
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = 'Estrazione sottotitoli…';
+      }
+
+      let videoTitle = '';
+      let videoAuthor = '';
+      let summaryText = '';
+      let wasAborted = false;
+
+      try {
+        const resp = await fetch('/api/youtube/summarize', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            url,
+            model: els.aiModelSelect.value,
+          }),
+          signal: controller.signal,
+        });
+
+        if (!resp.ok || !resp.body) {
+          const errData = await resp.json().catch(() => ({}));
+          throw new Error(errData.detail || `Errore HTTP ${resp.status}`);
+        }
+
+        await readSseStream(resp, (evt) => {
+          if (evt.meta) {
+            videoTitle = evt.meta.title || '';
+            videoAuthor = evt.meta.author || '';
+            els.aiStreamStatus.textContent = videoTitle
+              ? `Riassunto in corso: ${videoTitle}`
+              : 'Riassunto video in corso…';
+            if (triggerBtn) {
+              triggerBtn.textContent = 'Riassunto in corso…';
+            }
+          } else if (evt.error) {
+            state.aiHadError = true;
+            state.aiOutput += (state.aiOutput ? '\n' : '') + `[Errore: ${evt.error}]`;
+            els.aiOutputText.textContent = state.aiOutput;
+          } else if (evt.token) {
+            summaryText += evt.token;
+            state.aiOutput = summaryText;
+            els.aiOutputText.textContent = summaryText;
+          }
+        });
+      } catch (err) {
+        if (err.name === 'AbortError') {
+          wasAborted = true;
+        } else {
+          state.aiHadError = true;
+          state.aiOutput += (state.aiOutput ? '\n' : '') + `[Errore riassunto YouTube: ${err.message}]`;
+          els.aiOutputText.textContent = state.aiOutput;
+        }
+      } finally {
+        if (triggerBtn && triggerBtn.isConnected) {
+          triggerBtn.disabled = false;
+          triggerBtn.textContent = originalBtnLabel || '✦ Riassumi video';
+        }
+        if (state.aiAbortController === controller) {
+          state.aiAbortController = null;
+          setAiStreamingState(false);
+        }
+      }
+
+      if (!wasAborted && !state.aiHadError && summaryText.trim() && state.activeId === targetNoteId) {
+        const heading = `### ✦ Riassunto AI: ${videoTitle || 'Video YouTube'}`;
+        const authorLine = videoAuthor ? `*Canale: ${videoAuthor}*` : '';
+        const summaryBlock = authorLine
+          ? `${heading}\n${authorLine}\n\n${summaryText.trim()}`
+          : `${heading}\n\n${summaryText.trim()}`;
+
+        const updated = insertSummaryBelowYouTubeLink(
+          els.noteEditor.value,
+          videoId,
+          occurrenceIndex,
+          summaryBlock
+        );
+
+        if (updated !== null) {
+          els.noteEditor.value = updated;
+          els.aiOutputBox.classList.add('hidden');
+          state.aiOutput = '';
+          await renderPreview();
+          scheduleSave();
+        } else {
+          state.aiOutput = summaryBlock;
+          els.aiOutputText.textContent = summaryBlock;
+          updateAiActionButtons();
+        }
       }
     }
 
     function applyAiReplacement() {
-      if (!state.aiOutput) return;
-      const hasSel = state.selection.text.trim().length > 0;
-      if (hasSel) {
-        const { start, end } = state.selection;
+      if (state.aiStreaming || state.aiHadError || !state.aiOutput || state.aiNoteId !== state.activeId) {
+        return;
+      }
+
+      if (state.aiSelectionSnapshot) {
+        const { start, end, text } = state.aiSelectionSnapshot;
+        if (els.noteEditor.value.slice(start, end) !== text) {
+          window.alert('Il testo selezionato è stato modificato nel frattempo. Usa "Inserisci in fondo" o "Copia risultato".');
+          return;
+        }
         const before = els.noteEditor.value.slice(0, start);
         const after = els.noteEditor.value.slice(end);
         els.noteEditor.value = before + state.aiOutput + after;
-        state.selection = { start, end: start + state.aiOutput.length, text: state.aiOutput };
+        const nextSelection = { start, end: start + state.aiOutput.length, text: state.aiOutput };
+        state.selection = nextSelection;
+        state.aiSelectionSnapshot = { ...nextSelection };
       } else {
+        if (!state.aiUsedContext && els.noteEditor.value.trim().length > 0) {
+          if (!window.confirm("Sostituire l'intero contenuto della nota con la risposta AI?")) {
+            return;
+          }
+        }
         els.noteEditor.value = state.aiOutput;
+        state.selection = { start: 0, end: 0, text: '' };
       }
+      updateAiContextBadge();
+      updateAiActionButtons();
       renderPreview();
       scheduleSave();
     }
 
     function applyAiAppend() {
-      if (!state.aiOutput) return;
+      if (state.aiStreaming || state.aiHadError || !state.aiOutput || state.aiNoteId !== state.activeId) {
+        return;
+      }
       const current = els.noteEditor.value;
       const separator = current && !current.endsWith('\n') ? '\n\n' : current ? '\n' : '';
       els.noteEditor.value = current + separator + state.aiOutput;
@@ -874,13 +1301,24 @@
       });
     });
 
-    els.btnAiCloseOutput.addEventListener('click', () => {
-      els.aiOutputBox.classList.add('hidden');
+    els.btnAiSummarizeYt.addEventListener('click', () => {
+      if (state.detectedYouTube) {
+        summarizeYouTubeVideo(state.detectedYouTube.url, state.detectedYouTube.videoId, 0);
+      }
     });
+
+    els.btnAiCloseOutput.addEventListener('click', resetAiOutput);
     els.btnAiReplace.addEventListener('click', applyAiReplacement);
     els.btnAiAppend.addEventListener('click', applyAiAppend);
     els.btnAiCopy.addEventListener('click', () => {
       copyText(state.aiOutput, els.btnAiCopy, 'Copia risultato');
+    });
+
+    window.addEventListener('beforeunload', (e) => {
+      if (state.hasUnsavedChanges || state.saveTimer !== null) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
     });
 
     // -------------------------------------------------------------------------
@@ -899,4 +1337,5 @@
     init();
   </script>
 </body>
+
 </html>
