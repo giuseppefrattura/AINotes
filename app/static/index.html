@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="it">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
   <title>AINotes</title>
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='9' fill='url(%23g)'/%3E%3Ctext x='18' y='22.5' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='13' font-weight='800' letter-spacing='-0.4' fill='%23ffffff'%3EAIN%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='9' fill='url(%23g)'/%3E%3Ctext x='18' y='22.5' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='13' font-weight='800' letter-spacing='-0.4' fill='%23ffffff'%3EAIN%3C/text%3E%3C/svg%3E" />
 
   <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
   <script>
@@ -24,18 +22,30 @@
     };
   </script>
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/github.min.css"
-    integrity="sha384-eFTL69TLRZTkNfYZOLM+G04821K1qZao/4QLJbet1pP4tcF+fdXq/9CdqAbWRl/L" crossorigin="anonymous"
-    media="(prefers-color-scheme: light)" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/github-dark.min.css"
-    integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH" crossorigin="anonymous"
-    media="(prefers-color-scheme: dark)" />
-  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/github.min.css"
+    integrity="sha384-eFTL69TLRZTkNfYZOLM+G04821K1qZao/4QLJbet1pP4tcF+fdXq/9CdqAbWRl/L"
+    crossorigin="anonymous"
+    media="(prefers-color-scheme: light)"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/github-dark.min.css"
+    integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH"
+    crossorigin="anonymous"
+    media="(prefers-color-scheme: dark)"
+  />
+  <script
+    src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"
     integrity="sha384-H+hy9ULve6xfxRkWIh/YOtvDdpXgV2fmAGQkIDTxIgZwNoaoBal14Di2YTMR6MzR"
-    crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/highlight.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/highlight.min.js"
     integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU"
-    crossorigin="anonymous"></script>
+    crossorigin="anonymous"
+  ></script>
 
   <style>
     :root {
@@ -50,7 +60,6 @@
         width: 8px;
         height: 8px;
       }
-
       ::-webkit-scrollbar-thumb {
         background: #94a3b8;
         border-radius: 9999px;
@@ -70,12 +79,13 @@
     }
   </style>
 </head>
-
 <body class="h-screen overflow-hidden bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
   <div class="flex h-full w-full">
     <!-- Sidebar -->
-    <aside id="sidebar"
-      class="flex h-full w-72 shrink-0 flex-col border-r border-slate-200 bg-slate-50/80 transition-all duration-200 dark:border-slate-800 dark:bg-slate-900/70">
+    <aside
+      id="sidebar"
+      class="flex h-full w-72 shrink-0 flex-col border-r border-slate-200 bg-slate-50/80 transition-all duration-200 dark:border-slate-800 dark:bg-slate-900/70"
+    >
       <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-800">
         <div class="flex items-center gap-2.5">
           <svg class="h-7 w-7 shrink-0 shadow-sm" viewBox="0 0 36 36" fill="none" aria-hidden="true">
@@ -86,13 +96,15 @@
               </linearGradient>
             </defs>
             <rect width="36" height="36" rx="9" fill="url(#ain-logo-grad)" />
-            <text x="18" y="22.5" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif"
-              font-size="13" font-weight="800" letter-spacing="-0.4" fill="#ffffff">AIN</text>
+            <text x="18" y="22.5" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="-0.4" fill="#ffffff">AIN</text>
           </svg>
           <span class="text-sm font-semibold tracking-tight">AINotes</span>
         </div>
-        <button id="btn-new-note" type="button"
-          class="inline-flex items-center gap-1 rounded-md bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200">
+        <button
+          id="btn-new-note"
+          type="button"
+          class="inline-flex items-center gap-1 rounded-md bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
+        >
           <span>+ Nuova</span>
         </button>
       </div>
@@ -100,8 +112,12 @@
       <div class="p-3">
         <label for="search-input" class="sr-only">Cerca note</label>
         <div class="relative">
-          <input id="search-input" type="search" placeholder="Cerca note e snippet…"
-            class="w-full rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:placeholder-slate-500" />
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Cerca note e snippet…"
+            class="w-full rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:placeholder-slate-500"
+          />
         </div>
       </div>
 
@@ -111,90 +127,125 @@
     <!-- Main Workspace -->
     <main class="flex min-w-0 flex-1 flex-col">
       <!-- Top Toolbar -->
-      <header
-        class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-2.5 dark:border-slate-800 dark:bg-slate-950">
+      <header class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-2.5 dark:border-slate-800 dark:bg-slate-950">
         <div class="flex min-w-0 flex-1 items-center gap-2">
-          <button id="btn-toggle-sidebar" type="button" title="Mostra/nascondi sidebar"
+          <button
+            id="btn-toggle-sidebar"
+            type="button"
+            title="Mostra/nascondi sidebar"
             aria-label="Mostra o nascondi sidebar"
-            class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800">
+            class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
+          >
             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
 
-          <input id="note-title" type="text" placeholder="Titolo nota…" disabled
-            class="min-w-0 flex-1 truncate rounded-md border border-transparent bg-transparent px-2 py-1 text-base font-semibold text-slate-900 placeholder-slate-400 focus:border-slate-300 focus:bg-slate-50 focus:outline-none disabled:opacity-50 dark:text-slate-100 dark:focus:border-slate-700 dark:focus:bg-slate-900" />
+          <input
+            id="note-title"
+            type="text"
+            placeholder="Titolo nota…"
+            disabled
+            class="min-w-0 flex-1 truncate rounded-md border border-transparent bg-transparent px-2 py-1 text-base font-semibold text-slate-900 placeholder-slate-400 focus:border-slate-300 focus:bg-slate-50 focus:outline-none disabled:opacity-50 dark:text-slate-100 dark:focus:border-slate-700 dark:focus:bg-slate-900"
+          />
 
           <span id="save-status" class="inline-block shrink-0 text-xs text-slate-400"></span>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5">
           <!-- View Mode Switcher -->
-          <div
-            class="inline-flex rounded-md border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-800 dark:bg-slate-900"
-            role="group" aria-label="Modalità vista">
-            <button type="button" data-view="split"
-              class="view-btn rounded px-2.5 py-1 text-xs font-medium">Split</button>
-            <button type="button" data-view="write"
-              class="view-btn rounded px-2.5 py-1 text-xs font-medium">Scrivi</button>
-            <button type="button" data-view="preview"
-              class="view-btn rounded px-2.5 py-1 text-xs font-medium">Anteprima</button>
+          <div class="inline-flex rounded-md border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-800 dark:bg-slate-900" role="group" aria-label="Modalità vista">
+            <button type="button" data-view="split" class="view-btn rounded px-2.5 py-1 text-xs font-medium">Split</button>
+            <button type="button" data-view="write" class="view-btn rounded px-2.5 py-1 text-xs font-medium">Scrivi</button>
+            <button type="button" data-view="preview" class="view-btn rounded px-2.5 py-1 text-xs font-medium">Anteprima</button>
           </div>
 
-          <button id="btn-toggle-ai" type="button" disabled
-            class="inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100 disabled:opacity-40 dark:border-indigo-800/70 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60">
+          <button
+            id="btn-toggle-ai"
+            type="button"
+            disabled
+            class="inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100 disabled:opacity-40 dark:border-indigo-800/70 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60"
+          >
             <span>✦ Chiedi all'AI</span>
           </button>
 
-          <button id="btn-copy-all" type="button" disabled
-            class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
+          <button
+            id="btn-copy-all"
+            type="button"
+            disabled
+            class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
             Copia tutto
           </button>
 
-          <button id="btn-delete-note" type="button" disabled title="Elimina nota" aria-label="Elimina nota"
-            class="inline-flex items-center justify-center rounded-md border border-slate-200 px-2 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 disabled:opacity-40 dark:border-slate-700 dark:text-rose-400 dark:hover:bg-rose-950/50">
+          <button
+            id="btn-delete-note"
+            type="button"
+            disabled
+            title="Elimina nota"
+            aria-label="Elimina nota"
+            class="inline-flex items-center justify-center rounded-md border border-slate-200 px-2 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 disabled:opacity-40 dark:border-slate-700 dark:text-rose-400 dark:hover:bg-rose-950/50"
+          >
             Elimina
           </button>
         </div>
       </header>
 
       <!-- Contextual AI Command Bar -->
-      <section id="ai-bar"
-        class="hidden border-b border-indigo-200/80 bg-indigo-50/50 px-4 py-3 dark:border-indigo-900/60 dark:bg-slate-900/90">
+      <section
+        id="ai-bar"
+        class="hidden border-b border-indigo-200/80 bg-indigo-50/50 px-4 py-3 dark:border-indigo-900/60 dark:bg-slate-900/90"
+      >
         <div class="mx-auto max-w-5xl space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-3">
-              <span id="ai-context-badge"
-                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium">
+              <span
+                id="ai-context-badge"
+                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
+              >
                 Contesto: Intera nota
               </span>
-              <label
-                class="inline-flex cursor-pointer items-center gap-1.5 text-xs text-slate-600 select-none dark:text-slate-300">
-                <input id="ai-include-context" type="checkbox" checked
-                  class="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-950" />
+              <label class="inline-flex cursor-pointer items-center gap-1.5 text-xs text-slate-600 select-none dark:text-slate-300">
+                <input
+                  id="ai-include-context"
+                  type="checkbox"
+                  checked
+                  class="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-950"
+                />
                 <span>Includi nota/selezione</span>
               </label>
               <span id="ai-model-error" class="hidden text-xs text-amber-600 dark:text-amber-400"></span>
             </div>
             <div class="flex items-center gap-2">
               <label for="ai-model-select" class="text-xs text-slate-500 dark:text-slate-400">Modello:</label>
-              <select id="ai-model-select"
-                class="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-800 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200">
+              <select
+                id="ai-model-select"
+                class="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-800 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+              >
                 <option value="auto">auto</option>
               </select>
             </div>
           </div>
 
           <div class="flex gap-2">
-            <input id="ai-prompt-input" type="text"
+            <input
+              id="ai-prompt-input"
+              type="text"
               placeholder="Chiedi all'AI cosa fare con il contesto selezionato… (Invio per inviare)"
-              class="min-w-0 flex-1 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:placeholder-slate-500" />
-            <button id="btn-ai-send" type="button"
-              class="rounded-md bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+              class="min-w-0 flex-1 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:placeholder-slate-500"
+            />
+            <button
+              id="btn-ai-send"
+              type="button"
+              class="rounded-md bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            >
               Invia
             </button>
-            <button id="btn-ai-stop" type="button"
-              class="hidden rounded-md bg-rose-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-rose-500">
+            <button
+              id="btn-ai-stop"
+              type="button"
+              class="hidden rounded-md bg-rose-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-rose-500"
+            >
               Stop
             </button>
           </div>
@@ -202,49 +253,41 @@
           <!-- Quick Prompts -->
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-xs text-slate-500 dark:text-slate-400">Rapidi:</span>
-            <button type="button" data-quick="Riassumi in punti chiave concisi"
-              class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Riassumi</button>
-            <button type="button" data-quick="Migliora chiarezza, grammatica e stile mantenendo il significato"
-              class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Migliora
-              testo</button>
-            <button type="button"
-              data-quick="Formatta e struttura il contenuto in Markdown pulito con titoli e blocchi di codice"
-              class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Formatta
-              Markdown</button>
-            <button type="button" data-quick="Spiega cosa fa questo codice passo per passo e segnala eventuali bug"
-              class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Spiega
-              codice</button>
-            <button type="button" data-quick="Traduci in inglese se è in italiano, oppure in italiano se è in inglese"
-              class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Traduci
-              EN/IT</button>
-            <button id="btn-ai-summarize-yt" type="button"
-              class="hidden rounded-md border border-rose-200 bg-rose-50 px-2 py-1 text-xs font-medium text-rose-700 hover:bg-rose-100 dark:border-rose-900/70 dark:bg-rose-950/50 dark:text-rose-300 dark:hover:bg-rose-900/60">▶
-              Riassumi video YouTube</button>
+            <button type="button" data-quick="Riassumi in punti chiave concisi" class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Riassumi</button>
+            <button type="button" data-quick="Migliora chiarezza, grammatica e stile mantenendo il significato" class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Migliora testo</button>
+            <button type="button" data-quick="Formatta e struttura il contenuto in Markdown pulito con titoli e blocchi di codice" class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Formatta Markdown</button>
+            <button type="button" data-quick="Spiega cosa fa questo codice passo per passo e segnala eventuali bug" class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Spiega codice</button>
+            <button type="button" data-quick="Traduci in inglese se è in italiano, oppure in italiano se è in inglese" class="ai-quick-btn rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800">Traduci EN/IT</button>
+            <button id="btn-ai-summarize-yt" type="button" class="hidden rounded-md border border-rose-200 bg-rose-50 px-2 py-1 text-xs font-medium text-rose-700 hover:bg-rose-100 dark:border-rose-900/70 dark:bg-rose-950/50 dark:text-rose-300 dark:hover:bg-rose-900/60">▶ Riassumi video YouTube</button>
           </div>
 
           <!-- Streaming Output Box -->
-          <div id="ai-output-box"
-            class="hidden rounded-lg border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-950">
+          <div id="ai-output-box" class="hidden rounded-lg border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-950">
             <div class="mb-2 flex items-center justify-between">
-              <span id="ai-stream-status" class="text-xs font-medium text-indigo-600 dark:text-indigo-400">Risposta
-                AI</span>
-              <button id="btn-ai-close-output" type="button"
-                class="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">Chiudi</button>
+              <span id="ai-stream-status" class="text-xs font-medium text-indigo-600 dark:text-indigo-400">Risposta AI</span>
+              <button id="btn-ai-close-output" type="button" class="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">Chiudi</button>
             </div>
-            <pre id="ai-output-text"
-              class="max-h-64 overflow-y-auto whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-slate-800 dark:text-slate-200"></pre>
-            <div id="ai-output-actions"
-              class="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-2.5 dark:border-slate-800">
-              <button id="btn-ai-replace" type="button"
-                class="rounded-md bg-slate-900 px-2.5 py-1 text-xs font-medium text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200">
+            <pre id="ai-output-text" class="max-h-64 overflow-y-auto whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-slate-800 dark:text-slate-200"></pre>
+            <div id="ai-output-actions" class="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-2.5 dark:border-slate-800">
+              <button
+                id="btn-ai-replace"
+                type="button"
+                class="rounded-md bg-slate-900 px-2.5 py-1 text-xs font-medium text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
+              >
                 Sostituisci nota
               </button>
-              <button id="btn-ai-append" type="button"
-                class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
+              <button
+                id="btn-ai-append"
+                type="button"
+                class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
                 Inserisci in fondo
               </button>
-              <button id="btn-ai-copy" type="button"
-                class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
+              <button
+                id="btn-ai-copy"
+                type="button"
+                class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
                 Copia risultato
               </button>
             </div>
@@ -263,16 +306,17 @@
               </linearGradient>
             </defs>
             <rect width="36" height="36" rx="9" fill="url(#ain-logo-grad-empty)" />
-            <text x="18" y="22.5" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif"
-              font-size="13" font-weight="800" letter-spacing="-0.4" fill="#ffffff">AIN</text>
+            <text x="18" y="22.5" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="-0.4" fill="#ffffff">AIN</text>
           </svg>
           <h1 class="text-lg font-semibold">Nessuna nota selezionata</h1>
           <p class="text-sm text-slate-500 dark:text-slate-400">
-            Seleziona una nota dalla barra laterale oppure creane una nuova per iniziare a scrivere Markdown e snippet
-            di codice.
+            Seleziona una nota dalla barra laterale oppure creane una nuova per iniziare a scrivere Markdown e snippet di codice.
           </p>
-          <button id="btn-empty-new" type="button"
-            class="inline-flex items-center rounded-md bg-slate-900 px-3.5 py-2 text-sm font-medium text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200">
+          <button
+            id="btn-empty-new"
+            type="button"
+            class="inline-flex items-center rounded-md bg-slate-900 px-3.5 py-2 text-sm font-medium text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
+          >
             + Crea prima nota
           </button>
         </div>
@@ -280,17 +324,17 @@
 
       <!-- Editor & Preview Area -->
       <div id="workspace" class="hidden min-h-0 flex-1 grid-cols-1 md:grid-cols-2">
-        <div id="editor-pane"
-          class="flex min-h-0 flex-col border-b border-slate-200 md:border-b-0 md:border-r dark:border-slate-800">
+        <div id="editor-pane" class="flex min-h-0 flex-col border-b border-slate-200 md:border-b-0 md:border-r dark:border-slate-800">
           <label for="note-editor" class="sr-only">Contenuto Markdown</label>
-          <textarea id="note-editor" placeholder="Scrivi qui in Markdown… (usa ```linguaggio per i blocchi di codice)"
-            class="h-full w-full flex-1 resize-none bg-white p-5 font-mono text-sm leading-relaxed text-slate-800 placeholder-slate-400 focus:outline-none dark:bg-slate-950 dark:text-slate-200 dark:placeholder-slate-600"></textarea>
+          <textarea
+            id="note-editor"
+            placeholder="Scrivi qui in Markdown… (usa ```linguaggio per i blocchi di codice)"
+            class="h-full w-full flex-1 resize-none bg-white p-5 font-mono text-sm leading-relaxed text-slate-800 placeholder-slate-400 focus:outline-none dark:bg-slate-950 dark:text-slate-200 dark:placeholder-slate-600"
+          ></textarea>
         </div>
 
         <div id="preview-pane" class="min-h-0 overflow-y-auto bg-white p-6 dark:bg-slate-950">
-          <article id="note-preview"
-            class="prose prose-slate max-w-none dark:prose-invert prose-pre:bg-slate-100 prose-pre:text-slate-900 dark:prose-pre:bg-slate-900 dark:prose-pre:text-slate-100">
-          </article>
+          <article id="note-preview" class="prose prose-slate max-w-none dark:prose-invert prose-pre:bg-slate-100 prose-pre:text-slate-900 dark:prose-pre:bg-slate-900 dark:prose-pre:text-slate-100"></article>
         </div>
       </div>
     </main>
@@ -715,10 +759,11 @@
         const isActive = note.id === state.activeId;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `w-full rounded-md px-3 py-2 text-left transition ${isActive
+        btn.className = `w-full rounded-md px-3 py-2 text-left transition ${
+          isActive
             ? 'bg-slate-200/80 text-slate-900 dark:bg-slate-800 dark:text-slate-100'
             : 'text-slate-700 hover:bg-slate-200/50 dark:text-slate-300 dark:hover:bg-slate-800/50'
-          }`;
+        }`;
 
         const titleEl = document.createElement('div');
         titleEl.className = 'truncate text-sm font-medium';
@@ -1337,5 +1382,4 @@
     init();
   </script>
 </body>
-
 </html>
